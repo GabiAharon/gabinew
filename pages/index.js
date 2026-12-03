@@ -1,6 +1,6 @@
 import React, { useRef } from "react";
 import { useLanguage } from "./_app";
-import { translations, servicesSpotlightContent } from "../lib/content";
+import { translations, servicesSpotlightContent, bookingContent } from "../lib/content";
 
 import Seo from "../components/Seo";
 import Nav from "../components/Nav";
@@ -16,6 +16,7 @@ import Hero from "../components/sections/Hero";
 import Proof from "../components/sections/Proof";
 import FearToPresence from "../components/sections/FearToPresence";
 import Offerings from "../components/sections/Offerings";
+import Booking from "../components/sections/Booking";
 import LiveMoments from "../components/sections/LiveMoments";
 import TipsTicker from "../components/sections/TipsTicker";
 import About from "../components/sections/About";
@@ -50,6 +51,7 @@ export default function Home() {
           <Proof t={t} />
           <FearToPresence t={t} sectionRef={fearRef} />
           <Offerings t={t} spotlight={spotlight} language={language} />
+          <Booking booking={bookingContent[language]} language={language} />
           <LiveMoments t={t} />
           <TipsTicker t={t} language={language} />
           <About t={t} />

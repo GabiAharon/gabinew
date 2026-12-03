@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Accessibility, Minus, Plus, RotateCcw, X } from "lucide-react";
+import { openAccessibilityStatement } from "./AccessibilityStatement";
 
 const STORAGE_KEY = "gabiAccessibilitySettings";
 
@@ -26,6 +27,7 @@ const COPY = {
     decrease: "הקטן טקסט",
     reset: "איפוס התאמות",
     close: "סגירה",
+    statement: "הצהרת נגישות מלאה",
     actions: [
       { key: "enhancedContrast", label: "ניגודיות משופרת" },
       { key: "underlineLinks", label: "הדגשת קישורים" },
@@ -46,6 +48,7 @@ const COPY = {
     decrease: "Decrease text",
     reset: "Reset settings",
     close: "Close",
+    statement: "Full accessibility statement",
     actions: [
       { key: "enhancedContrast", label: "Enhanced contrast" },
       { key: "underlineLinks", label: "Underline links" },
@@ -172,6 +175,7 @@ export default function AccessibilityMenu({ language = "he" }) {
         dir={language === "he" ? "rtl" : "ltr"}
         className={`fixed bottom-24 z-[121] w-[min(92vw,24rem)] rounded-[1.8rem] border border-white/12 bg-[linear-gradient(180deg,rgba(8,15,31,0.96),rgba(7,12,24,0.92))] p-5 text-white shadow-[0_24px_90px_rgba(2,8,23,0.55)] backdrop-blur-xl transition-all duration-300 ${isOpen ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0"} ${language === "he" ? "left-5" : "right-5"}`}
         aria-hidden={!isOpen}
+        {...(isOpen ? {} : { inert: "" })}
       >
         <div className="flex items-start justify-between gap-4">
           <div>
@@ -251,6 +255,18 @@ export default function AccessibilityMenu({ language = "he" }) {
         >
           <RotateCcw className="h-4 w-4" />
           {copy.reset}
+        </button>
+
+        <button
+          type="button"
+          onClick={() => {
+            setIsOpen(false);
+            openAccessibilityStatement();
+          }}
+          aria-haspopup="dialog"
+          className="mt-3 flex min-h-[44px] w-full items-center justify-center text-sm font-semibold text-[#ffde59] underline underline-offset-4 transition-colors hover:text-white"
+        >
+          {copy.statement}
         </button>
       </aside>
     </>

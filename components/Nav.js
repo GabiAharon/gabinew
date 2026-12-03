@@ -24,6 +24,7 @@ export default function Nav({ t, language, setLanguage, isHebrew }) {
         <div className="hidden items-center gap-8 text-sm text-gray-400 md:flex">
           {[
             { key: "services", id: "services" },
+            { key: "booking", id: "booking" },
             { key: "about", id: "about" },
             { key: "testimonials", id: "testimonials" },
             { key: "contact", id: "contact" },
