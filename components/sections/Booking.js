@@ -153,7 +153,7 @@ export default function Booking({ booking }) {
             maxLength={220}
             placeholder={booking.notePlaceholder}
             autoComplete="off"
-            className="mt-3 w-full border-0 border-b border-white/25 bg-transparent px-1 py-3 text-center text-lg text-white placeholder-slate-500 transition-colors focus:border-gold focus:outline-none focus:ring-0"
+            className="mt-3 w-full border-0 border-b border-white/25 bg-transparent px-1 py-3 text-center text-lg text-white placeholder-slate-400 transition-colors focus:border-gold"
           />
 
           <div className="mt-9 flex justify-center">

@@ -52,7 +52,7 @@ export default function Home() {
           <FearToPresence t={t} sectionRef={fearRef} />
           <Offerings t={t} spotlight={spotlight} language={language} />
           <Booking booking={bookingContent[language]} language={language} />
-          <LiveMoments t={t} />
+          <LiveMoments t={t} language={language} />
           <TipsTicker t={t} language={language} />
           <About t={t} />
           <Testimonials t={t} language={language} />

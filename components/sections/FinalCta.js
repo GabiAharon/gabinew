@@ -59,7 +59,7 @@ export default function FinalCta({ t, language, sectionRef }) {
             {t.finalCta.email}
           </MagneticButton>
 
-          <p className="text-sm text-gray-500">{t.finalCta.or}</p>
+          <p className="text-sm text-gray-400">{t.finalCta.or}</p>
           <div className="flex items-center justify-center gap-4">
             {[
               { icon: Instagram, url: INSTAGRAM_URL, label: "Instagram" },
