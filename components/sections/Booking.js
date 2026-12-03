@@ -1,17 +1,17 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { MessageCircle, Mail, ArrowUpLeft, ArrowUpRight } from "lucide-react";
+import { MessageCircle, Mail } from "lucide-react";
 import { EASE } from "../../lib/motion";
-import { AI_PORTFOLIO_URL } from "../../lib/content";
 import { openWhatsAppText, emailLink } from "../../lib/links";
 import { MagneticButton, SectionKicker } from "../ui";
 
-// What can actually be ordered: two topics, and for each one a hands-on talk
-// or an ongoing workshop. Same editorial language as the lecture chapters
-// (rules and whitespace, no nested cards); every format row is a real choice
-// that fills in the WhatsApp message, so the visitor never writes from zero.
+// What can actually be ordered on this site: body language and public
+// speaking, as a hands-on talk or an ongoing workshop. Same editorial language
+// as the lecture chapters (rules and whitespace, no nested cards); every format
+// row is a real choice that fills in the WhatsApp message, so the visitor never
+// writes from zero.
 
-const FormatRow = ({ topic, format, selected, onSelect }) => (
+const FormatRow = ({ format, selected, onSelect }) => (
   <button
     type="button"
     role="radio"
@@ -35,16 +35,13 @@ const FormatRow = ({ topic, format, selected, onSelect }) => (
         <span className="text-sm font-bold tracking-wide text-gold">{format.meta}</span>
       </span>
       <span className="mt-1.5 block text-base leading-relaxed text-slate-300">{format.line}</span>
-      <span className="sr-only"> - {topic.label}</span>
     </span>
   </button>
 );
 
-export default function Booking({ booking, language }) {
+export default function Booking({ booking }) {
   const [choice, setChoice] = useState(null); // { topic, format }
   const [note, setNote] = useState("");
-  const isHebrew = language === "he";
-  const LinkArrow = isHebrew ? ArrowUpLeft : ArrowUpRight;
 
   const chosenTopic = choice ? booking.topics.find((x) => x.key === choice.topic) : null;
   const chosenFormat = chosenTopic ? chosenTopic.formats.find((x) => x.key === choice.format) : null;
@@ -84,48 +81,35 @@ export default function Booking({ booking, language }) {
       </div>
 
       <div className="relative mx-auto mt-14 max-w-6xl px-6 md:mt-20">
-        <div className="grid gap-16 md:grid-cols-2 md:gap-0">
-          {booking.topics.map((topic, index) => (
-            <motion.article
-              key={topic.key}
-              initial={{ opacity: 0, y: 28 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.7, delay: index * 0.12, ease: EASE }}
-              className={`flex flex-col ${index === 0 ? "md:pe-14" : "md:border-s md:border-white/10 md:ps-14"}`}
-            >
+        {booking.topics.map((topic) => (
+          <motion.article
+            key={topic.key}
+            initial={{ opacity: 0, y: 28 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7, ease: EASE }}
+            className="grid gap-10 md:grid-cols-2 md:gap-0"
+          >
+            <div className="md:pe-14">
               <p className="text-sm font-bold tracking-[0.12em] text-gold">{topic.label}</p>
               <h3 className="mt-3 text-3xl font-assistant-extrabold leading-tight text-white md:text-4xl">{topic.title}</h3>
               <p className="mt-5 text-base leading-relaxed text-slate-300 md:text-lg">{topic.description}</p>
+            </div>
 
-              <div role="radiogroup" aria-label={topic.label} className="mt-8 border-b border-white/12 md:mt-auto md:pt-8">
+            <div className="md:border-s md:border-white/10 md:ps-14">
+              <div role="radiogroup" aria-label={booking.formatsLabel} className="border-b border-white/12">
                 {topic.formats.map((format) => (
                   <FormatRow
                     key={format.key}
-                    topic={topic}
                     format={format}
                     selected={Boolean(choice) && choice.topic === topic.key && choice.format === format.key}
                     onSelect={() => setChoice({ topic: topic.key, format: format.key })}
                   />
                 ))}
               </div>
-
-              <div className="mt-5 min-h-[1.75rem]">
-                {topic.linkLabel && (
-                  <a
-                    href={AI_PORTFOLIO_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-sm font-semibold text-slate-300 underline decoration-gold/50 underline-offset-4 transition-colors hover:text-gold"
-                  >
-                    {topic.linkLabel}
-                    <LinkArrow className="h-4 w-4" aria-hidden="true" />
-                  </a>
-                )}
-              </div>
-            </motion.article>
-          ))}
-        </div>
+            </div>
+          </motion.article>
+        ))}
 
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -151,8 +135,7 @@ export default function Booking({ booking, language }) {
                 <span className="text-slate-400">{booking.chosen}</span>{" "}
                 <span className="font-bold text-gold">
                   {chosenFormat.name}, {chosenFormat.meta}
-                </span>{" "}
-                <span className="text-slate-400">·</span> <span className="font-semibold text-white">{chosenTopic.label}</span>
+                </span>
               </>
             ) : (
               <span className="text-slate-400">{booking.pickHint}</span>
