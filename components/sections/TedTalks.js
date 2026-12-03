@@ -45,7 +45,7 @@ export default function TedTalks({ t }) {
               <h3 className="mb-0.5 text-sm font-semibold text-white transition-colors line-clamp-2 group-hover:text-gold">
                 <bdi>{talk.title}</bdi>
               </h3>
-              <p className="text-xs text-gray-500"><bdi>{talk.speaker}</bdi></p>
+              <p className="text-xs text-gray-400"><bdi>{talk.speaker}</bdi></p>
             </motion.a>
           ))}
         </div>

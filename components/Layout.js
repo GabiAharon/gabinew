@@ -1,6 +1,7 @@
 import React from "react";
 import Head from "next/head";
 import AccessibilityMenu from "./AccessibilityMenu";
+import AccessibilityStatement from "./AccessibilityStatement";
 
 export default function Layout({ children, language = 'he' }) {
   return (
@@ -15,6 +16,7 @@ export default function Layout({ children, language = 'he' }) {
         {children}
       </main>
       <AccessibilityMenu language={language} />
+      <AccessibilityStatement language={language} />
     </div>
   );
 }

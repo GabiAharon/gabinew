@@ -28,7 +28,7 @@ export default function Proof({ t }) {
               <div className="mb-1 text-3xl font-bold text-white md:text-4xl">
                 <AnimatedCounter value={stat.value} suffix={stat.suffix} duration={2 + i * 0.3} />
               </div>
-              <div className="text-sm text-gray-500">{stat.label}</div>
+              <div className="text-sm text-gray-400">{stat.label}</div>
             </motion.div>
           ))}
         </div>

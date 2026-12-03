@@ -83,7 +83,7 @@ export default function Offerings({ t, spotlight, language }) {
       <div className="relative mt-16 w-full overflow-hidden md:mt-20">
         <img
           src={lectureImages[3].src}
-          alt={lectureImages[3].alt}
+          alt={lectureImages[3].alt[language] ?? lectureImages[3].alt.he}
           loading="lazy"
           className="absolute inset-0 h-full w-full object-cover object-[52%_24%] md:object-[center_22%]"
         />

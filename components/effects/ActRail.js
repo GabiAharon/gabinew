@@ -32,7 +32,7 @@ export default function ActRail({ t, isHebrew }) {
       style={{ insetInlineStart: "1.4rem" }}
       aria-hidden="true"
     >
-      <span className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-slate-500">{t.acts.fear}</span>
+      <span className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-slate-400">{t.acts.fear}</span>
       <div className="relative w-px flex-1 bg-gradient-to-b from-slate-600/60 via-slate-500/40 to-gold/70">
         <motion.div
           className="absolute h-2.5 w-2.5 rounded-full bg-gold shadow-[0_0_14px_rgba(255,222,89,0.75)]"

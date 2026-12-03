@@ -94,6 +94,12 @@ h1, h2, h3, h4, blockquote {
   transform: translateY(0);
 }
 
+/* keyboard focus is always visible, on every link and control */
+:focus-visible {
+  outline: 2px solid #ffde59;
+  outline-offset: 3px;
+}
+
 html.a11y-underline-links a {
   text-decoration: underline !important;
   text-underline-offset: 0.18em;
