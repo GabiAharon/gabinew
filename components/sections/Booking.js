@@ -6,7 +6,7 @@ import { openWhatsAppText, emailLink } from "../../lib/links";
 import { MagneticButton, SectionKicker } from "../ui";
 
 // What can actually be ordered on this site: body language and public
-// speaking, as a hands-on talk or an ongoing workshop. Same editorial language
+// speaking, as a hands-on talk, an ongoing workshop or personal coaching. Same editorial language
 // as the lecture chapters (rules and whitespace, no nested cards); every format
 // row is a real choice that fills in the WhatsApp message, so the visitor never
 // writes from zero.
@@ -46,10 +46,15 @@ export default function Booking({ booking }) {
   const chosenTopic = choice ? booking.topics.find((x) => x.key === choice.topic) : null;
   const chosenFormat = chosenTopic ? chosenTopic.formats.find((x) => x.key === choice.format) : null;
 
+  // Personal coaching is ordered by one person, so the ready message and the
+  // note question speak in the singular and do not mention a team.
+  const personal = Boolean(chosenFormat && chosenFormat.personal);
+
   const message = () => {
     const parts = [booking.waHello];
-    parts.push(chosenFormat ? booking.waChoice(chosenFormat.name, chosenFormat.meta, chosenTopic.label) : booking.waGeneric);
-    if (note.trim()) parts.push(booking.waNote(note.trim()));
+    const choiceLine = personal ? booking.waChoicePersonal : booking.waChoice;
+    parts.push(chosenFormat ? choiceLine(chosenFormat.name, chosenFormat.meta, chosenTopic.label) : booking.waGeneric);
+    if (note.trim()) parts.push((personal ? booking.waNotePersonal : booking.waNote)(note.trim()));
     return parts.join(" ");
   };
 
@@ -143,7 +148,7 @@ export default function Booking({ booking }) {
           </p>
 
           <label htmlFor="booking-note" className="mt-8 block text-base font-semibold text-white">
-            {booking.noteLabel}
+            {personal ? booking.noteLabelPersonal : booking.noteLabel}
           </label>
           <input
             id="booking-note"
